@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reddit API shutdown 2027: Reddit monitoring that still works</title>
+<meta name="description" content="Reddit’s public Data API ends in March 2027 and unregistered apps start losing access on January 12. The dates, who is affected, and the Reddit monitoring options that still work.">
+<link rel="canonical" href="https://nkiro33.github.io/subwise/reddit-api-shutdown-2027.html">
+<link rel="icon" href="img/favicon-32.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reddit API shutdown 2027: Reddit monitoring that still works">
+<meta property="og:description" content="Reddit’s public Data API ends in March 2027 and unregistered apps start losing access on January 12. The dates, who is affected, and the Reddit monitoring options that still work.">
+<meta property="og:url" content="https://nkiro33.github.io/subwise/reddit-api-shutdown-2027.html">
+<meta property="og:image" content="https://nkiro33.github.io/subwise/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Reddit API shutdown 2027: Reddit monitoring that still works","datePublished":"2026-12-13","dateModified":"2026-12-13","author":{"@type":"Organization","name":"Cedar Labs"}}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="img/icon.svg" alt="">Subwise</a>
+  <nav><a href="reddit-rss-alternative.html">Reddit RSS is gone</a><a href="replace-reddit-search-rss.html">Search feeds</a><a href="reddit-keyword-alerts.html">Keyword alerts</a><a href="import-reddit-feeds.html">Import</a><a href="support.html">Help</a></nav>
+</div></header>
+<article><div class="narrow">
+<h1>Reddit API shutdown 2027: Reddit monitoring that still works</h1>
+<p class="meta">Updated 2026-12-13 · 6 minute read</p>
+<p>On September 30, 2026, Reddit announced that it would end RSS feeds and move apps that use its public Data API onto its Developer Platform. Public API access ends in March 2027, and apps that have not registered start losing access on January 12, 2027 (<a href="https://techcrunch.com/2026/09/30/reddit-is-killing-rss-feeds-ending-public-api-access-because-of-ai-bots/">TechCrunch</a>; <a href="https://decrypt.co/379892/reddit-killing-rss-feeds-public-api-access-ai-scrapers">Decrypt</a>). If you watch Reddit for mentions of your product, your name or a topic, here is what changes, who it hits, and which options still work.</p>
+
+<h2>What’s changing and when</h2>
+<table>
+<tr><th>Date</th><th>What happens</th><th>Source</th></tr>
+<tr><td>September 30, 2026</td><td>Reddit announces the end of RSS and the move of public Data API apps to its Developer Platform.</td><td><a href="https://techcrunch.com/2026/09/30/reddit-is-killing-rss-feeds-ending-public-api-access-because-of-ai-bots/">TechCrunch</a>, <a href="https://www.reddit.com/r/redditdev/comments/1wubcvf/moving_data_api_apps_to_the_developer_platform/">r/redditdev</a></td></tr>
+<tr><td>October 31, 2026</td><td>Reddit stops taking new requests for public API access.</td><td><a href="https://decrypt.co/379892/reddit-killing-rss-feeds-public-api-access-ai-scrapers">Decrypt</a>, <a href="https://ppc.land/reddit-to-halt-public-data-api-access-in-march-2027-as-14-000-apps-register/">PPC Land</a></td></tr>
+<tr><td>November 13, 2026</td><td>Reddit’s announced end date for RSS. Feeder reports that subreddit, user and comment feeds actually stopped on November 17 and still returned “Not Found” on November 23.</td><td><a href="https://techcrunch.com/2026/09/30/reddit-is-killing-rss-feeds-ending-public-api-access-because-of-ai-bots/">TechCrunch</a>, <a href="https://feeder.co/knowledge-base/rss-feed-creation/reddit-rss-shutdown/">Feeder</a></td></tr>
+<tr><td>November 30, 2026</td><td>Applications for Reddit’s migration fund close.</td><td><a href="https://decrypt.co/379892/reddit-killing-rss-feeds-public-api-access-ai-scrapers">Decrypt</a></td></tr>
+<tr><td>January 12, 2027</td><td>Reported: access starts to close for apps and users that have not registered with Reddit or answered its outreach.</td><td><a href="https://decrypt.co/379892/reddit-killing-rss-feeds-public-api-access-ai-scrapers">Decrypt</a>, <a href="https://techcrunch.com/2026/09/30/reddit-is-killing-rss-feeds-ending-public-api-access-because-of-ai-bots/">TechCrunch</a></td></tr>
+<tr><td>March 2027 (no day given yet)</td><td>Public API access closes for all remaining apps and users.</td><td><a href="https://techcrunch.com/2026/09/30/reddit-is-killing-rss-feeds-ending-public-api-access-because-of-ai-bots/">TechCrunch</a>, <a href="https://ppc.land/reddit-to-halt-public-data-api-access-in-march-2027-as-14-000-apps-register/">PPC Land</a></td></tr>
+</table>
+<div class="note">Reddit has not given a day in March. The January 12 step is described as a start, so access for unregistered apps may close gradually rather than all at once. We’ll update this table when Reddit publishes more.</div>
+
+<h2>Who is affected</h2>
+<ul>
+<li><b>Scripts that call the API with app keys,</b> for example a Python script using PRAW that emails you new posts matching a keyword. Unless the app is registered with Reddit, expect it to stop working between January 12 and March 2027.</li>
+<li><b>Bots,</b> including moderator helper bots. Reddit points these to its Developer Platform (Devvit), which runs apps inside Reddit (<a href="https://ppc.land/reddit-to-halt-public-data-api-access-in-march-2027-as-14-000-apps-register/">PPC Land</a>).</li>
+<li><b>Hosted monitoring tools that read Reddit from their own servers.</b> After March 2027, programmatic access for products like social listening tools needs a commercial agreement with Reddit (<a href="https://techcrunch.com/2026/09/30/reddit-is-killing-rss-feeds-ending-public-api-access-because-of-ai-bots/">TechCrunch</a>). Some vendors may have their own arrangements with Reddit, and we can’t tell from the outside. If your tool reads Reddit from its own servers, check its plan or ask the vendor what changes in 2027.</li>
+<li><b>Feed readers.</b> Reddit RSS has already ended. See <a href="reddit-rss-alternative.html">Reddit RSS is gone</a> for what still works.</li>
+</ul>
+<p>None of the announced dates cover reading reddit.com while logged in. When Reddit closed its logged-out <code>.json</code> pages in May 2026, it said logged-in access was not affected (<a href="https://www.reddit.com/r/modnews/comments/1tq9vxo/protecting_communities_from_scrapers_and_platform/">r/modnews, May 2026</a>).</p>
+
+<h2>Your options for Reddit monitoring</h2>
+<p>Prices checked on each tool’s own site on December 13, 2026.</p>
+<table>
+<tr><th>Option</th><th>Cost</th><th>Good</th><th>Watch out</th></tr>
+<tr><td><b><a href="https://f5bot.com/">F5Bot</a></b></td><td>Free plan; Silver $12.99/month, Gold $49.99/month</td><td>Free email alerts for keywords on Reddit, Hacker News and Lobsters. Gold adds Slack and Discord.</td><td>Hosted service. If your tool reads Reddit from its own servers, check its plan for 2027.</td></tr>
+<tr><td><b><a href="https://syften.com/">Syften</a></b></td><td>From $29.95/month (Entry); Standard $49.95, PRO $119.95</td><td>Monitors Reddit and other communities, with filters, Slack and, on PRO, webhooks.</td><td>Hosted service. If your tool reads Reddit from its own servers, check its plan for 2027.</td></tr>
+<tr><td><b>Your own script</b></td><td>Free</td><td>You control the keywords, the output and where it runs.</td><td>A script that uses the public API stops when public access closes, unless the app is registered with Reddit. New API requests closed on October 31, 2026.</td></tr>
+<tr><td><b>Reddit’s Developer Platform (Devvit)</b></td><td>Your build time</td><td>Reddit’s supported route for apps. Suits tools that work inside communities, such as moderator tools.</td><td>A TypeScript platform that runs inside Reddit, so it is a rebuild, not a port of a Python script. Check that your use case is supported before you start.</td></tr>
+<tr><td><b>Browser-based tools like Subwise</b></td><td>Free for 10 feeds and one hourly alert; Pro $3/month, $24/year or $39 once</td><td>Doesn’t use the Data API. Reads Reddit through your own logged-in browser session, with no servers in between. Pro adds unlimited alerts every 15 minutes, webhooks and CSV/JSON export.</td><td>Checks only while your browser is open (it catches up when you open it). Reads as you, so you need a Reddit account. Rate-limited on purpose, so alerts are not instant. Watches posts, not comments.</td></tr>
+</table>
+
+<h2>Set up Subwise alerts</h2>
+<div class="cta"><a class="btn primary" href="https://chromewebstore.google.com/detail/mabkemiilfppfpgmgajnjgkemgonjhcn" rel="noopener">Add to Chrome</a><a class="btn primary" href="https://microsoftedge.microsoft.com/addons/detail/ghckfjpcpcoimbggmikcpidoipdnkmbn" rel="noopener">Add to Edge</a><a class="btn primary" href="https://addons.mozilla.org/firefox/addon/subwise/" rel="noopener">Add to Firefox</a></div>
+<ol class="steps">
+<li><b>Install Subwise</b> for Chrome, Edge or Firefox, and log in to Reddit in that browser. There is no API key or password to enter.</li>
+<li><b>Open Settings → Keyword alerts → Set up your free alert.</b> Type your keywords separated by commas (<code>yourproduct, "your product", competitor</code>), add words to ignore, and limit it to some subreddits if you like.</li>
+<li><b>Choose where to look and how to hear about it:</b> all of Reddit through search, the feeds you follow, or both, with a desktop notification. With Pro, add webhooks for Discord, Slack, ntfy, n8n or Zapier.</li>
+</ol>
+<p>Moving off a script or a hosted tool? Start with the same keywords you used there and compare the matches for a week. The <a href="reddit-keyword-alerts.html">keyword alerts guide</a> covers webhook formats and more setup detail.</p>
+
+<h2>Questions</h2>
+<div class="faq">
+<details><summary>Is Reddit shutting down its API completely in March 2027?</summary><p>The public Data API closes for remaining apps and users in March 2027. Reddit is moving apps to its Developer Platform, and products that need Reddit data at scale are expected to have commercial agreements (<a href="https://techcrunch.com/2026/09/30/reddit-is-killing-rss-feeds-ending-public-api-access-because-of-ai-bots/">TechCrunch</a>).</p></details>
+<details><summary>Will my script stop working on January 12, 2027?</summary><p>If the app is not registered with Reddit, it is reported to start losing access from that date, and public access ends for everyone left in March 2027 (<a href="https://decrypt.co/379892/reddit-killing-rss-feeds-public-api-access-ai-scrapers">Decrypt</a>). New API access requests closed on October 31, 2026, so you can’t sign up a new app the old way.</p></details>
+<details><summary>Is F5Bot or Syften affected?</summary><p>We can’t speak for other tools, and we don’t know how they read Reddit. If your tool reads Reddit from its own servers, check its plan or ask the vendor what changes in 2027.</p></details>
+<details><summary>Does the API shutdown affect Subwise?</summary><p>Subwise doesn’t use the Data API. It reads Reddit pages through your logged-in browser session, the same way you do. If Reddit changes how logged-in reading works, Subwise would have to adapt too, and we’d say so on this site.</p></details>
+<details><summary>Does Subwise work when my browser is closed?</summary><p>No. It checks while the browser is open and catches up when you open it again. If you need alerts around the clock from a machine that is off, a hosted tool fits better.</p></details>
+<details><summary>Does Subwise watch comments?</summary><p>No. Keyword alerts match post titles and post text, not comments.</p></details>
+</div>
+</div></article>
+<footer><div class="wrap">
+  <span>© 2026 Cedar Labs</span>
+  <a href="privacy.html">Privacy</a>
+  <a href="support.html">Support</a>
+  <a href="https://github.com/nkiro33/subwise/issues">Report a problem</a>
+  <span>Subwise is not affiliated with, endorsed by, or sponsored by Reddit, Inc.</span>
+</div></footer>
+</body>
+</html>
